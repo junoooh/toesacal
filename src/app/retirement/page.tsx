@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/ui/AdSlot";
 import RetirementCalculator from "@/components/calculators/RetirementCalculator";
 import CalculatorGuide from "@/components/content/CalculatorGuide";
 import Disclaimer from "@/components/ui/Disclaimer";
@@ -36,6 +37,11 @@ export default function RetirementPage() {
       <div className="mt-14">
         <Disclaimer />
       </div>
+
+      <aside aria-label="광고" className="mt-12 border-t border-border pt-8">
+        <p className="mb-3 text-center text-xs text-sub">광고</p>
+        <AdSlot className="-mx-5 min-h-[250px] sm:mx-0" />
+      </aside>
     </div>
   );
 }
