@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import HolidayPayCalculator from "@/components/calculators/HolidayPayCalculator";
+import CalculatorGuide from "@/components/content/CalculatorGuide";
+import Disclaimer from "@/components/ui/Disclaimer";
+import { HOLIDAY_PAY_GUIDE } from "./guide-content";
 
 export const metadata: Metadata = {
   title: "주휴수당 계산기",
   description:
-    "시급, 근무시간, 근무일수를 입력하면 이번 주 예상 주휴수당을 바로 계산할 수 있어요.",
+    "시급, 근무시간, 근무일수를 입력하면 이번 주 예상 주휴수당을 바로 계산할 수 있어요. 주휴수당 계산식((주간 근무시간 ÷ 40) × 8시간), 발생 조건, 자주 묻는 질문까지 정리했습니다.",
   alternates: { canonical: "/holiday-pay" },
 };
 
@@ -22,6 +25,16 @@ export default function HolidayPayPage() {
 
       <div className="mt-8">
         <HolidayPayCalculator />
+      </div>
+
+      <CalculatorGuide
+        sections={HOLIDAY_PAY_GUIDE.sections}
+        faqs={HOLIDAY_PAY_GUIDE.faqs}
+        relatedCategories={["holiday-pay", "part-time-wage"]}
+      />
+
+      <div className="mt-14">
+        <Disclaimer />
       </div>
     </div>
   );

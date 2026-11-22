@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -37,6 +37,12 @@ export default function Footer() {
           </Link>
         </nav>
         <nav className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+          <Link href="/about" className="hover:text-primary">
+            소개
+          </Link>
+          <Link href="/contact" className="hover:text-primary">
+            문의
+          </Link>
           <Link href="/privacy" className="hover:text-primary">
             개인정보처리방침
           </Link>
@@ -44,7 +50,16 @@ export default function Footer() {
             이용약관
           </Link>
         </nav>
-        <p className="mt-6 text-xs text-sub/80">
+        <p className="mt-4 text-xs text-sub">
+          문의:{" "}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="hover:text-primary"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+        <p className="mt-4 text-xs text-sub/80">
           © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
         </p>
       </div>

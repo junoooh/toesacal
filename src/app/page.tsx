@@ -1,6 +1,8 @@
 import HeroSection from "@/components/home/HeroSection";
 import FeatureCard from "@/components/home/FeatureCard";
+import IntroSection from "@/components/home/IntroSection";
 import WhatYouCanDo from "@/components/home/WhatYouCanDo";
+import SiteJsonLd from "@/components/seo/SiteJsonLd";
 import AdSlot from "@/components/ui/AdSlot";
 import Disclaimer from "@/components/ui/Disclaimer";
 import {
@@ -36,6 +38,7 @@ const FEATURES = [
 export default function Home() {
   return (
     <>
+      <SiteJsonLd />
       <HeroSection />
 
       <section id="features" className="mx-auto max-w-6xl px-5 py-14">
@@ -49,6 +52,8 @@ export default function Home() {
       <div className="mx-auto max-w-6xl px-5">
         <AdSlot />
       </div>
+
+      <IntroSection />
 
       <WhatYouCanDo />
 

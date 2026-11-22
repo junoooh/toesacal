@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/holiday-pay", label: "주휴수당 계산기" },
   { href: "/summary", label: "통합 결과" },
   { href: "/articles", label: "정보글" },
+  { href: "/about", label: "소개" },
 ];
 
 export default function Header() {

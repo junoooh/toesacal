@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import RetirementCalculator from "@/components/calculators/RetirementCalculator";
+import CalculatorGuide from "@/components/content/CalculatorGuide";
+import Disclaimer from "@/components/ui/Disclaimer";
+import { RETIREMENT_GUIDE } from "./guide-content";
 
 export const metadata: Metadata = {
   title: "퇴직금 계산기",
-  description: "입사일과 퇴사일, 최근 급여를 입력해서 예상 퇴직금을 바로 확인해보세요.",
+  description:
+    "입사일과 퇴사일, 최근 급여를 입력해 예상 퇴직금을 바로 계산해보세요. 퇴직금 계산식(1일 평균임금 × 30일 × 재직일수/365)과 지급 조건, 자주 묻는 질문까지 정리했습니다.",
   alternates: { canonical: "/retirement" },
 };
 
@@ -21,6 +25,16 @@ export default function RetirementPage() {
 
       <div className="mt-8">
         <RetirementCalculator />
+      </div>
+
+      <CalculatorGuide
+        sections={RETIREMENT_GUIDE.sections}
+        faqs={RETIREMENT_GUIDE.faqs}
+        relatedCategories={["retirement", "resignation-checklist"]}
+      />
+
+      <div className="mt-14">
+        <Disclaimer />
       </div>
     </div>
   );

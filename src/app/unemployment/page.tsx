@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import UnemploymentCalculator from "@/components/calculators/UnemploymentCalculator";
+import CalculatorGuide from "@/components/content/CalculatorGuide";
+import Disclaimer from "@/components/ui/Disclaimer";
+import { UNEMPLOYMENT_GUIDE } from "./guide-content";
 
 export const metadata: Metadata = {
   title: "실업급여 조건 체크",
   description:
-    "고용보험 가입기간과 퇴사 사유를 입력하면 실업급여(구직급여) 가능성을 확인할 수 있어요.",
+    "고용보험 가입기간과 퇴사 사유를 입력하면 실업급여(구직급여) 수급 가능성을 확인할 수 있어요. 수급 조건(피보험단위기간 180일·비자발적 이직), 신청 서류, 자주 묻는 질문까지 정리했습니다.",
   alternates: { canonical: "/unemployment" },
 };
 
@@ -22,6 +25,16 @@ export default function UnemploymentPage() {
 
       <div className="mt-8">
         <UnemploymentCalculator />
+      </div>
+
+      <CalculatorGuide
+        sections={UNEMPLOYMENT_GUIDE.sections}
+        faqs={UNEMPLOYMENT_GUIDE.faqs}
+        relatedCategories={["unemployment", "recommended-resignation"]}
+      />
+
+      <div className="mt-14">
+        <Disclaimer />
       </div>
     </div>
   );
