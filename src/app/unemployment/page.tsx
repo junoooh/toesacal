@@ -34,6 +34,10 @@ export default function UnemploymentPage() {
         relatedCategories={["unemployment", "recommended-resignation"]}
       />
 
+      <p className="mt-6 text-sm text-sub">
+        근거: <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033136393" target="_blank" rel="noopener noreferrer" className="underline">고용보험법 제40조(구직급여의 수급 요건)</a>
+      </p>
+
       <div className="mt-14">
         <Disclaimer />
       </div>
