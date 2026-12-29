@@ -1,7 +1,11 @@
 import type { StatusLevel } from "@/lib/types";
 import type { YesNoUnknown } from "@/lib/calculations/unemployment";
 
-export const MINIMUM_WAGE_2026 = 10320;
+export const minimumWages: Record<number, number> = { 2025: 10030, 2026: 10320, 2027: 10700 };
+
+export function koreaYear(now = new Date()) {
+  return Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Seoul", year: "numeric" }).format(now));
+}
 
 export const DAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"] as const;
 
@@ -15,6 +19,9 @@ export const WORK_TYPES: { value: WorkType; label: string }[] = [
 ];
 
 export type HolidayPayInput = {
+  payYear?: number;
+  scheduledWeeks?: number[]; // 고정 근무는 생략, 변동 근무는 전체 기준기간 입력
+  periodWeeks?: number;
   hourlyWage: number;
   dailyHours: number[]; // 길이 7, 월~일 각 요일별 근무시간
   hadAbsence: YesNoUnknown;
@@ -24,6 +31,7 @@ export type HolidayPayInput = {
 };
 
 export type HolidayPayResult = {
+  averageScheduledHours: number | null;
   status: StatusLevel;
   label: string;
   dailyHours: number[];
@@ -50,11 +58,22 @@ export function calculateHolidayPay(
 
   if (input.hourlyWage <= 0 || totalWeeklyHours <= 0) return null;
 
-  const weeklyHolidayHours = Math.min(8, (totalWeeklyHours / 40) * 8);
+  const weeks = input.scheduledWeeks;
+  const count = input.periodWeeks ?? 4;
+  const averageScheduledHours = weeks === undefined
+    ? totalWeeklyHours
+    : count >= 1 && count <= 4 && weeks.length === count &&
+      weeks.every(h => Number.isFinite(h) && h >= 0 && h <= 168)
+      ? weeks.reduce((sum, h) => sum + h, 0) / count
+      : null;
+  const excluded = (averageScheduledHours !== null && averageScheduledHours < 15) ||
+    input.hadAbsence === "yes";
+  // 대상 주 예상액에만 사용하는 주 40시간·5일제 비례 예시
+  const weeklyHolidayHours = excluded ? 0 : Math.min(8, totalWeeklyHours / 5);
   const inputWeeklyPay = input.hourlyWage * totalWeeklyHours;
   const rawHolidayPay = weeklyHolidayHours * input.hourlyWage;
 
-  const meetsHourThreshold = totalWeeklyHours >= 15;
+
   const wageAlreadyIncludes = input.wageIncludesHolidayPay === "yes";
 
   const weeklyHolidayPay = wageAlreadyIncludes ? 0 : rawHolidayPay;
@@ -65,16 +84,16 @@ export function calculateHolidayPay(
   let status: StatusLevel;
   let label: string;
 
-  if (wageAlreadyIncludes) {
-    status = "neutral";
-    label = "시급에 이미 포함됨";
-  } else if (!meetsHourThreshold || input.hadAbsence === "yes") {
+  if (averageScheduledHours === null || input.hadAbsence === "unknown") {
+    status = "warning";
+    label = "추가 확인 필요";
+  } else if (excluded) {
     status = "danger";
     label = "발생 가능성 낮음";
-  } else if (
-    input.hadAbsence === "unknown" ||
-    input.wageIncludesHolidayPay === "unknown"
-  ) {
+  } else if (wageAlreadyIncludes) {
+    status = "neutral";
+    label = "시급에 이미 포함됨";
+  } else if (input.wageIncludesHolidayPay === "unknown") {
     status = "warning";
     label = "추가 확인 필요";
   } else {
@@ -83,10 +102,15 @@ export function calculateHolidayPay(
   }
 
   const notes: string[] = [
-    "주 15시간 이상 근무하고 소정근로일을 개근한 경우 주휴수당 대상이 될 수 있습니다.",
-    "주휴시간은 (주간 총 근무시간 ÷ 40) × 8시간으로 계산하며, 최대 8시간까지만 인정됩니다.",
-    "요일별로 입력한 근무시간을 모두 더해 주간 총 근무시간을 계산했습니다.",
+    averageScheduledHours === null
+      ? "4주간(근로기간이 4주 미만이면 해당 기간) 주별 소정근로시간을 모두 확인해야 해요."
+      : `평균 주 소정근로시간 ${averageScheduledHours}시간 · 15시간 요건 ${averageScheduledHours >= 15 ? "충족" : "미충족"}`,
+    "소정근로일 개근은 해당 주 기준으로 따로 확인해요.",
+    "주휴수당은 주 40시간·5일제를 가정한 대상 주 입력시간 ÷ 5(최대 8시간) × 시급의 참고액이에요. 변동 근무는 통상근로자의 소정근로일수 등에 따라 실제 금액이 달라질 수 있어요.",
   ];
+  if (!excluded && (averageScheduledHours === null || input.hadAbsence === "unknown")) {
+    notes.push("표시된 금액은 시간·개근 요건을 모두 충족한다고 가정한 예시예요.");
+  }
 
   if (wageAlreadyIncludes) {
     notes.push(
@@ -107,14 +131,16 @@ export function calculateHolidayPay(
     );
   }
 
-  const belowMinimumWage = input.hourlyWage < MINIMUM_WAGE_2026;
-  if (belowMinimumWage) {
-    notes.push(
-      `입력하신 시급이 2026년 최저임금(${MINIMUM_WAGE_2026.toLocaleString("ko-KR")}원)보다 낮아요. 최저임금 미달 여부를 확인해보세요.`
-    );
-  }
+  const year = input.payYear ?? koreaYear();
+  const minimum = minimumWages[year];
+  const belowMinimumWage = minimum !== undefined && input.hourlyWage < minimum;
+  notes.push(minimum === undefined
+    ? `${year}년 최저임금은 별도 확인이 필요해요.`
+    : `${year}년 최저임금 ${minimum.toLocaleString("ko-KR")}원${belowMinimumWage ? "보다 입력 시급이 낮아요. 최저임금 미달 여부를 확인하세요." : " 기준이에요."}`);
+  if (input.wageIncludesHolidayPay !== "no") notes.push("주휴수당을 제외한 기본 시급으로 최저임금을 다시 확인하세요.");
 
   return {
+    averageScheduledHours,
     status,
     label,
     dailyHours: input.dailyHours,

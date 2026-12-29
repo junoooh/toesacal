@@ -7,6 +7,8 @@ import YesNoUnknown from "@/components/ui/YesNoUnknown";
 import type { YesNoUnknown as YesNoUnknownValue } from "@/lib/calculations/unemployment";
 import {
   DAY_LABELS,
+  koreaYear,
+  minimumWages,
   WORK_TYPES,
   type HolidayPayInput,
   type WorkType,
@@ -21,6 +23,9 @@ type HourMode = "uniform" | "byDay";
 const EMPTY_DAYS = [0, 0, 0, 0, 0, 0, 0];
 
 export default function HolidayPayForm({ onSubmit }: HolidayPayFormProps) {
+  const [year, setYear] = useState("");
+  const [period, setPeriod] = useState(0);
+  const [weeks, setWeeks] = useState(["", "", "", ""]);
   const [hourlyWage, setHourlyWage] = useState(0);
   const [hourMode, setHourMode] = useState<HourMode>("uniform");
 
@@ -57,10 +62,13 @@ export default function HolidayPayForm({ onSubmit }: HolidayPayFormProps) {
     }
     setError(null);
     onSubmit({
+      payYear: year ? Number(year) : koreaYear(),
+      periodWeeks: period || undefined,
+      scheduledWeeks: period ? weeks.slice(0, period).filter(Boolean).map(Number) : undefined,
       hourlyWage,
       dailyHours: resolvedDailyHours,
-      hadAbsence: hourMode === "byDay" ? "no" : hadAbsence,
-      absenceDays: hourMode === "uniform" && hadAbsence === "yes" ? absenceDays : 0,
+      hadAbsence,
+      absenceDays: hadAbsence === "yes" ? absenceDays : 0,
       workType,
       wageIncludesHolidayPay,
     });
@@ -74,6 +82,15 @@ export default function HolidayPayForm({ onSubmit }: HolidayPayFormProps) {
         </p>
       )}
 
+      <label className="text-xs font-bold text-sub">
+        근무 연도
+        <select className="mt-2 block w-full rounded-lg border border-border p-3" value={year} onChange={e => setYear(e.target.value)}>
+          <option value="">올해 (한국 시간 기준)</option>
+          {Object.entries(minimumWages).map(([y, wage]) => (
+            <option key={y} value={y}>{y}년 · {wage.toLocaleString("ko-KR")}원</option>
+          ))}
+        </select>
+      </label>
       <NumberField
         label="시급"
         value={hourlyWage}
@@ -152,26 +169,43 @@ export default function HolidayPayForm({ onSubmit }: HolidayPayFormProps) {
         </div>
       )}
 
-      {hourMode === "uniform" && (
-        <>
-          <YesNoUnknown
-            label="이번 주에 결근한 날이 있나요?"
-            value={hadAbsence}
-            onChange={setHadAbsence}
-          />
-
-          {hadAbsence === "yes" && (
-            <NumberField
-              label="결근 일수"
-              value={absenceDays}
-              onChange={setAbsenceDays}
-              suffix="일"
-              min={1}
-              max={7}
-            />
-          )}
-        </>
+      <label className="text-xs font-bold text-sub">
+        주별 소정근로시간
+        <select className="mt-2 block w-full rounded-lg border border-border p-3" value={period} onChange={e => setPeriod(Number(e.target.value))}>
+          <option value={0}>매주 동일 · 위 입력시간이 계약시간과 같아요</option>
+          {[4, 3, 2, 1].map(n => <option key={n} value={n}>매주 다름 또는 별도 입력 · {n === 4 ? "4주 이상 근무" : "전체 근로기간 " + n + "주"}</option>)}
+        </select>
+      </label>
+      {period > 0 && (
+        <div className="grid grid-cols-2 gap-3">
+          <p className="col-span-2 text-xs text-sub">대상 주를 포함한 {period}주간 계약상 시간을 입력하세요. 근무가 없는 주는 0, 모르면 비워두세요.</p>
+          {weeks.slice(0, period).map((value, i) => (
+            <label key={i} className="text-xs text-sub">{i + 1}주차 (시간)
+              <input type="number" min="0" max="168" step="any" value={value}
+                className="mt-1 block w-full rounded-lg border border-border p-3"
+                onChange={e => setWeeks(weeks.map((h, j) => j === i ? e.target.value : h))} />
+            </label>
+          ))}
+        </div>
       )}
+
+      <YesNoUnknown
+        label="해당 주 소정근로일에 결근한 날이 있나요?"
+        value={hadAbsence}
+        onChange={setHadAbsence}
+      />
+
+      {hadAbsence === "yes" && (
+        <NumberField
+          label="결근 일수"
+          value={absenceDays}
+          onChange={setAbsenceDays}
+          suffix="일"
+          min={1}
+          max={7}
+        />
+      )}
+
 
       <div>
         <p className="text-xs font-bold text-sub">근무 형태</p>
