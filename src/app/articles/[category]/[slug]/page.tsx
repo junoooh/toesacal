@@ -15,6 +15,8 @@ import { ARTICLE_EXTRAS } from "@/lib/mock/articleExtras";
 import { getHumanize } from "@/lib/mock/articleHumanize";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
+import IncludedWageCalculator from "@/components/calculators/IncludedWageCalculator";
+
 type PageParams = { category: string; slug: string };
 
 /** **굵게** 표기를 강조 태그로 바꿔 렌더링합니다. */
@@ -134,6 +136,10 @@ export default async function ArticleDetailPage({
         <p className="mt-5 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-sub">
           {humanize.empathy}
         </p>
+      )}
+
+      {category === "holiday-pay" && slug === "included-hourly-wage" && (
+        <IncludedWageCalculator />
       )}
 
       <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-text">

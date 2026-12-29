@@ -48,6 +48,18 @@ export type HolidayPayResult = {
   notes: string[];
 };
 
+// 주 40시간에 유급 주휴 8시간만 포함된 시급을 가정합니다.
+export function reverseIncludedWage(wage: number) {
+  if (!Number.isSafeInteger(wage) || wage <= 0 || wage > Number.MAX_SAFE_INTEGER / 5) return null;
+  const base = wage * 5 / 6;
+  const comparisons = [2026, 2027].map(year => {
+    const minimum = minimumWages[year];
+    const includedMinimum = Math.ceil(minimum * 6 / 5);
+    return { year, minimum, includedMinimum, difference: (wage * 5 - minimum * 6) / 6 };
+  });
+  return { base, comparisons };
+}
+
 const WEEKS_PER_MONTH = 365 / 12 / 7; // 약 4.345주
 
 export function calculateHolidayPay(
