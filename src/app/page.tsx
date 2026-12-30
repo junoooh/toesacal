@@ -1,3 +1,4 @@
+import Directory from "./career/Directory";
 import HeroSection from "@/components/home/HeroSection";
 import FeatureCard from "@/components/home/FeatureCard";
 import IntroSection from "@/components/home/IntroSection";
@@ -47,6 +48,12 @@ export default function Home() {
             <FeatureCard key={feature.href} {...feature} />
           ))}
         </div>
+        <Directory />
+        <a href="/stats" className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5 shadow-sm hover:border-primary">
+          <span><strong className="text-primary">익명 퇴사 통계</strong>
+            <span className="mt-1 block text-sm text-text">퇴사 후 생활비와 재취업 기간, 다른 사람들은 어땠을까요?</span>
+          </span><span aria-hidden="true" className="text-primary">→</span>
+        </a>
       </section>
 
       <div className="mx-auto max-w-6xl px-5">

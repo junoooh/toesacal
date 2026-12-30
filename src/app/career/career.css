@@ -1,0 +1,83 @@
+.career {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: #32445c;
+}
+.career .sheet {
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 22px;
+}
+.career :is(input:not([type="radio"]), textarea, select) {
+  display: block;
+  background: #f5f7fa;
+  border: 1px solid #dde4ef;
+  border-radius: 10px;
+  padding: 11px;
+  width: 100%;
+  min-width: 0;
+  font-weight: 500;
+  color: #142540;
+  font-size: 16px;
+}
+.career :is(input, textarea, select, button, a):focus-visible {
+  outline: 3px solid #77acff;
+  outline-offset: 2px;
+}
+.career button {
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 700;
+}
+.career button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.career .primary,
+.career .secondary {
+  border-radius: 12px;
+  padding: 11px 18px;
+  background: #1863d6;
+  color: white;
+}
+.career .secondary {
+  background: #e9f1ff;
+  color: #174d9d;
+}
+.career .primary:hover {
+  background: #104fae;
+}
+.career .note {
+  font-size: 14px;
+  color: #566981;
+  line-height: 1.7;
+}
+@media print {
+  body:has(.paper)
+    :is(
+      header,
+      footer,
+      body > div,
+      .career > nav,
+      .career > h1,
+      .career > p,
+      .no-print
+    ) {
+    display: none !important;
+  }
+  body:has(.paper),
+  body:has(.paper) main,
+  .career:has(.paper) {
+    display: block !important;
+    background: white;
+    padding: 0;
+    max-width: none;
+    height: auto;
+  }
+  .career .paper {
+    border: none;
+    padding: 0;
+    color: black;
+  }
+}

@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS receipts (token TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS counts (
+  question INTEGER NOT NULL, choice INTEGER NOT NULL,
+  votes INTEGER NOT NULL DEFAULT 0, published INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(question, choice)
+);
+
+CREATE TABLE IF NOT EXISTS poll_receipts (
+ week TEXT NOT NULL, token TEXT NOT NULL, PRIMARY KEY(week,token)
+);
+CREATE TABLE IF NOT EXISTS poll_counts (
+ week TEXT NOT NULL, choice INTEGER NOT NULL, votes INTEGER NOT NULL,
+ PRIMARY KEY(week,choice)
+);

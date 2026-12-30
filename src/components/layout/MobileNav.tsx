@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/unemployment", label: "실업급여 조건 체크" },
   { href: "/holiday-pay", label: "주휴수당 계산기" },
   { href: "/summary", label: "통합 결과" },
+  { href: "/#career", label: "퇴사·이직 도구" },
   { href: "/articles", label: "정보글" },
   { href: "/about", label: "소개" },
   { href: "/contact", label: "문의" },

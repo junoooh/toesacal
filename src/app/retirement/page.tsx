@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AdSlot from "@/components/ui/AdSlot";
 import RetirementCalculator from "@/components/calculators/RetirementCalculator";
 import CalculatorGuide from "@/components/content/CalculatorGuide";
@@ -24,6 +25,9 @@ export default function RetirementPage() {
         회원가입 없이 비회원으로 이용할 수 있습니다.
       </p>
 
+      <Link className="mt-5 inline-block text-sm font-bold text-primary" href="/retirement/calendar">
+        언제 퇴사하면 유리할까요? 퇴사일별 수령액 비교하기 →
+      </Link>
       <div className="mt-8">
         <RetirementCalculator />
       </div>

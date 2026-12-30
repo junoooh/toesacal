@@ -1,3 +1,4 @@
+import { tools } from "./career/tools";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { ARTICLES } from "@/lib/mock/articles";
@@ -8,6 +9,8 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
+    ...tools.map(([id]) => ({ url: `${SITE_URL}/career/${id}` })),
+    { url: `${SITE_URL}/stats`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/retirement`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/unemployment`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/holiday-pay`, changeFrequency: "monthly", priority: 0.9 },
