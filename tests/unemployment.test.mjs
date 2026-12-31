@@ -60,3 +60,29 @@ test("short weekly hours alone do not imply a different lookback period", () => 
   assert.match(result.checklist.map(({ text }) => text).join("\n"), /적용 기준기간 확인 필요/);
   assert.doesNotMatch(result.policyNotes.join("\n"), /24개월/);
 });
+
+test("2026-12-31 이직은 신청 연도에 무관하게 종전 기준 적용", () => {
+  const result = calculateUnemploymentEligibility({...input, resignDate:"2026-12-31"});
+  assertUnconfirmed(result);
+  assert.match(result.policyNotes[0], /2027년에 신청해도.*68,100원.*66,048원/);
+  assert.doesNotMatch(result.policyNotes.join(" "), /70,568|68,480|80만원/);
+});
+
+test("2027-01-01 이직부터 원 단위 처리 전 산식과 8시간 하한액 안내", () => {
+  for (const workedOver15hPerWeek of ["yes","no","unknown"]) {
+    const result = calculateUnemploymentEligibility({...input, resignDate:"2027-01-01", workedOver15hPerWeek});
+    assertUnconfirmed(result);
+    const text = result.policyNotes.join(" ");
+    assert.match(text,/70,568\.64원\(원 단위 처리 전\)/);
+    assert.match(text,/8시간.*68,480원/);
+    assert.match(text,/80만원.*별개/);
+    assert.doesNotMatch(text,/68,100|70,569원|70,568원/);
+  }
+});
+
+test("다른 연도에 2026·2027 금액을 고정하지 않는다", () => {
+  for (const resignDate of ["2025-12-31","2028-01-01"]) {
+    const result = calculateUnemploymentEligibility({...input,hireDate:null,resignDate});
+    assert.doesNotMatch(result.policyNotes.join(" "), /68,100|70,568|68,480|66,048/);
+  }
+});

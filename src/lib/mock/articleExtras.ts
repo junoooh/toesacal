@@ -1,3 +1,4 @@
+import { policyFaq, policySources, coverage, combined, protectedWorkers } from "@/lib/calculations/benefitPolicy.mjs";
 export type FaqItem = { q: string; a: string };
 export type Source = { label: string; url: string };
 
@@ -170,13 +171,15 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtra> = {
 
   "amount-and-duration": {
     extraBody: [
-      "실업급여(구직급여)의 하루 지급액은 '이직 전 평균임금의 60%'가 기본입니다. 다만 상한액과 하한액이 정해져 있어 실제로는 그 사이에서 결정돼요. 상한액은 법으로 정해진 정액이고, 하한액은 최저임금과 연동되어 매년 바뀝니다.",
+      "구직급여의 상·하한액은 신청일이 아닌 이직일 기준으로 확인하세요. 고용보험 가입 기준은 수급 요건과 구분해 확인하세요.",
+      coverage, combined, protectedWorkers,
       "소정급여일수(받는 기간)는 이직일 현재의 나이와 고용보험 가입기간에 따라 120일에서 270일 사이에서 결정됩니다. 가입기간이 길수록, 그리고 50세 이상이거나 장애인인 경우 더 길게 받습니다.",
       "주의할 점은 실업급여가 퇴사 즉시 나오지 않는다는 것입니다. 수급자격 신청 후 7일의 대기기간이 있고, 그 이후부터 실업인정을 받은 날에 대해 지급됩니다. 또 이직일 다음 날부터 12개월이 지나면 남은 일수가 있어도 더 이상 받을 수 없으니, 퇴사 후 신청을 미루지 않는 것이 중요합니다.",
       "재취업을 빨리 하면 남은 급여의 일부를 조기재취업수당으로 받을 수 있습니다. 소정급여일수의 절반 이상을 남기고 재취업해 일정 기간 이상 근무를 유지하면 신청할 수 있어요.",
       "구체적인 금액은 매년 바뀌는 최저임금과 상한액에 따라 달라지므로, 신청 전에 고용24에서 모의계산으로 확인하는 것이 가장 정확합니다.",
     ],
     faq: [
+      policyFaq[0], policyFaq[2],
       {
         q: "퇴사하고 언제까지 신청해야 하나요?",
         a: "이직일 다음 날부터 12개월 안에 받아야 합니다. 이 기간이 지나면 소정급여일수가 남아 있어도 지급이 종료되므로, 퇴사 후 가급적 빨리 신청하는 것이 좋습니다.",
@@ -186,7 +189,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtra> = {
         a: "소득이 발생하면 반드시 실업인정 신청 시 신고해야 합니다. 근로 사실을 숨기면 부정수급으로 처리되어 반환은 물론 추가 징수와 형사처벌까지 이어질 수 있습니다. 일정 기준 이하의 단기 근로는 감액 지급되는 방식으로 조정됩니다.",
       },
     ],
-    sources: [WORK24, MOEL],
+    sources: [WORK24, MOEL, ...policySources],
   },
 
   "application-process": {

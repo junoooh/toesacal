@@ -1,3 +1,4 @@
+import { current, policyFaq } from "@/lib/calculations/benefitPolicy.mjs";
 import type { Metadata } from "next";
 import Card from "@/components/ui/Card";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const FAQ_ITEMS: { question: string; answer: string }[] = [
+  ...policyFaq.map(({q,a}) => ({question:q,answer:a})),
   {
     question: "회원가입을 해야 이용할 수 있나요?",
     answer:
@@ -37,7 +39,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "실업급여·주휴수당 계산에 사용된 정책 수치는 최신인가요?",
     answer:
-      "최저시급은 2026년 10,320원, 2027년 1월 1일부터 10,700원이에요. 2026년 이직자 기준 구직급여 1일 상한액(68,100원)·하한액(66,048원), 피보험단위기간 요건(18개월 중 180일) 등을 안내해요. 2027년 구직급여는 이직일 기준 고용노동부 공지를 확인하세요. 다만 정책은 매년 바뀔 수 있으니 정확한 확인은 고용노동부 등 공식 채널을 통해 다시 확인해주세요.",
+      "최저시급은 2026년 10,320원, 2027년 10,700원이에요. " + current,
   },
   {
     question: "여러 계산기를 꼭 순서대로 사용해야 하나요?",

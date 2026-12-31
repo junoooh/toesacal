@@ -1,3 +1,4 @@
+import { benefitNote, coverage, separate } from "./benefitPolicy.mjs";
 import type { StatusLevel } from "@/lib/types";
 
 export type YesNoUnknown = "yes" | "no" | "unknown";
@@ -157,7 +158,8 @@ export function calculateUnemploymentEligibility(
   ];
 
   const policyNotes = [
-    "2026년 기준 구직급여는 1일 하한액 66,048원(최저임금 10,320원×8시간×80%), 1일 상한액 68,100원입니다.",
+    benefitNote(input.resignDate),
+    ...(input.resignDate >= "2027-01-01" ? [coverage, separate] : []),
     `원칙적으로 이직일 이전 ${LOOKBACK_MONTHS}개월 동안의 피보험단위기간을 합산해 ${REQUIRED_DAYS}일 이상인지 확인해요. 근무 형태 등에 따라 적용 기준기간이 달라질 수 있어요.`,
     "피보험단위기간은 고용보험 가입기간 중 보수 지급의 기초가 된 날을 합산한 값이에요. 유급휴일은 포함될 수 있고 무급휴일은 제외돼요. 기준기간 안에서 이전 직장의 해당 일수도 합산될 수 있어요.",
     "입력한 날짜로 표시하는 달력상 경과일은 참고용이며, 피보험단위기간이나 수급 자격을 뜻하지 않아요.",

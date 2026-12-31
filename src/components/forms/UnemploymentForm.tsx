@@ -54,7 +54,7 @@ export default function UnemploymentForm({ onSubmit }: UnemploymentFormProps) {
       )}
 
       <label className="text-xs font-bold text-sub">
-        퇴사 예정일 또는 퇴사일
+        이직일(퇴사 예정일 또는 이직확인서상 이직일)
         <input
           type="date"
           value={resignDate}
@@ -88,7 +88,7 @@ export default function UnemploymentForm({ onSubmit }: UnemploymentFormProps) {
         )}
         {!hireDateUnknown && (
           <p className="mt-1.5 text-xs text-sub">
-            두 날짜는 달력상 경과일을 보여주는 데만 써요. 피보험단위기간은
+            이직일로 급여 기준을 안내하고, 두 날짜로 계산한 달력 일수는 참고용으로만 보여줘요. 피보험단위기간은
             이 날짜만으로 확인할 수 없어요.
           </p>
         )}

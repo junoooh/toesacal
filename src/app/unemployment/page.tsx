@@ -1,3 +1,4 @@
+import { policySources } from "@/lib/calculations/benefitPolicy.mjs";
 import type { Metadata } from "next";
 import AdSlot from "@/components/ui/AdSlot";
 import UnemploymentCalculator from "@/components/calculators/UnemploymentCalculator";
@@ -35,6 +36,7 @@ export default function UnemploymentPage() {
       />
 
       <p className="mt-6 text-sm text-sub">
+        {policySources.map(({label,url}) => <a key={url} className="mb-2 block underline" href={url}>{label}</a>)}
         근거: <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033136393" target="_blank" rel="noopener noreferrer" className="underline">고용보험법 제40조(구직급여의 수급 요건)</a> ·{" "}
         <a href="https://1350.moel.go.kr/rtmview.do?id=1000333483" target="_blank" rel="noopener noreferrer" className="underline">고용노동부 1350 통근 곤란 상담 사례</a>
       </p>
