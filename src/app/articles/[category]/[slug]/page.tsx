@@ -69,6 +69,27 @@ export default async function ArticleDetailPage({
 
   const extra = ARTICLE_EXTRAS[slug] ?? {};
   const humanize = getHumanize(slug);
+  const sources = [...(extra.sources ?? [])];
+  const law = (label: string, path: string) => sources.unshift({label,url:"https://www.law.go.kr/법령/"+path});
+  if (category === "retirement" || slug === "retirement-for-part-timers")
+    law("근로자퇴직급여 보장법 제4조 · 적용 요건","근로자퇴직급여보장법/제4조");
+  if (category === "retirement") sources.unshift({label:"고용노동부 퇴직금 계산 예시",url:"https://1350.moel.go.kr/home/hp/retirementpaycal/retirementpaycal.jsp"});
+  if (category === "holiday-pay") {
+    law("근로기준법 제18조 · 소정근로시간","근로기준법/제18조");
+    law("근로기준법 시행령 제30조 · 개근","근로기준법시행령/제30조");
+  }
+  if (category === "unemployment" || category === "recommended-resignation")
+    law("고용보험법 제40조 · 수급 요건","고용보험법/제40조");
+  if (slug === "bonus-included") sources.unshift({label:"고용노동부 · 퇴직 전후 연차수당의 평균임금 산입",url:"https://1350.moel.go.kr/rtmview.do?id=1000303512"});
+  if (slug === "annual-leave-settlement") {
+    law("근로기준법 제60조 · 연차 유급휴가","근로기준법/제60조");
+    sources.unshift({label:"고용노동부 · 1년 계약 종료 시 연차",url:"https://1350.moel.go.kr/rtmview.do?id=1000296732"});
+  }
+  if (slug === "absence-effect") sources.unshift({label:"고용노동부 · 연차 사용 주의 개근 판단",url:"https://1350.moel.go.kr/rtmview.do?id=1000122481"});
+  if (slug === "notice-period") law("민법 제660조 · 기간을 정하지 않은 고용계약","민법/제660조");
+  if (slug === "must-have-documents") law("근로기준법 제39조 · 사용증명서","근로기준법/제39조");
+  if (slug === "minimum-wage-check") law("최저임금법 제6조 · 산입 범위","최저임금법/제6조");
+  if (category === "reading-payslip") law("근로기준법 시행령 제27조의2 · 임금명세서","근로기준법시행령/제27조의2");
   const body = [...article.body, ...(extra.extraBody ?? [])];
   const relatedArticles = getArticlesByCategory(category).filter(
     (a) => a.slug !== slug
@@ -132,6 +153,11 @@ export default async function ArticleDetailPage({
         {categoryInfo.label}
       </p>
       <h1 className="mt-2 text-2xl text-text sm:text-3xl">{article.title}</h1>
+      <div className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-xs text-slate-600">
+        <span>퇴사계산기 편집 · 2027. 1. 1. 점검</span>
+        <Link className="underline" href="/about#editorial">작성·검증 원칙</Link>
+        <Link className="underline" href="/contact">오류 제보</Link>
+      </div>
 
       {humanize?.empathy && (
         <p className="mt-5 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-sub">
@@ -179,7 +205,7 @@ export default async function ArticleDetailPage({
               </p>
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-sub">
-              위 상황은 상담에서 자주 반복되는 유형을 이해하기 쉽게 재구성한 예시입니다.
+              이해를 돕기 위해 만든 가상 사례입니다.
               특정 개인의 사례가 아니며, 세부 조건에 따라 결과는 달라집니다.
             </p>
           </div>
@@ -228,11 +254,11 @@ export default async function ArticleDetailPage({
         <Disclaimer />
       </div>
 
-      {extra.sources && extra.sources.length > 0 && (
+      {sources.length > 0 && (
         <section className="mt-8">
           <h2 className="text-sm font-bold text-text">참고 자료</h2>
           <ul className="mt-2 flex flex-col gap-1.5">
-            {extra.sources.map((s) => (
+            {sources.map((s) => (
               <li key={s.url} className="text-sm">
                 <a
                   href={s.url}
@@ -247,6 +273,12 @@ export default async function ArticleDetailPage({
           </ul>
         </section>
       )}
+
+      <aside className="mt-8 rounded-2xl bg-primary/5 p-5">
+        {category === "unemployment" || category === "resignation-checklist" || category === "retirement" ?
+          <Link className="block text-sm" href="/stats"><strong className="mb-1 block text-primary-dark">퇴사를 경험하셨나요? 익명 설문 참여하기 →</strong>생활비와 재취업 기간 등 5문항이에요. 10건씩 모일 때마다 통계를 공개해요.</Link> :
+          <Link className="block text-sm" href="/career/poll"><strong className="mb-1 block text-primary-dark">이번 주 직장인 투표 참여하기 →</strong>한 문항에 답하고 다른 참여자의 선택을 비교해 보세요.</Link>}
+      </aside>
 
       {relatedArticles.length > 0 && (
         <div className="mt-10">

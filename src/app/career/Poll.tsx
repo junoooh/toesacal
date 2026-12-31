@@ -156,7 +156,7 @@ export default function Poll() {
         </a>
       </p>
       <a className="block font-bold text-primary-dark" href="/stats">
-        퇴사한 사람들의 생활비와 재취업 기간 보기 →
+        퇴사 경험이 있다면 익명 설문 5문항에 참여하기 →
       </a>
     </div>
   );

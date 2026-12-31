@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Card from "@/components/ui/Card";
 import { questions, batchSize } from "@/lib/survey.mjs";
 
@@ -65,7 +66,7 @@ export default function Survey() {
       </div>
       <p className="text-sm">자발적으로 참여한 분들의 응답으로 전체 퇴사자를 대표하지 않아요. {batchSize}건이 모일 때마다 결과를 갱신해요.</p>
       {failed && <button className="underline" onClick={refresh}>다시 불러오기</button>}
-      {done ? <p role="status" className="font-bold text-primary-dark">참여해 주셔서 감사합니다. 다음 집계에 반영돼요.</p>
+      {done ? <p role="status" className="font-bold text-primary-dark">참여해 주셔서 감사합니다. <Link className="block underline" href="/career/poll">이번 주 직장인 투표도 보기 →</Link></p>
         : <a className={action} href="#participate">내 퇴사 경험 나누기 · 5문항</a>}
     </Card>
     {rows && !!total ? <Charts rows={rows} /> :

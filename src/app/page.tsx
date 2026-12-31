@@ -1,3 +1,5 @@
+import Link from "next/link";
+import Image from "next/image";
 import Directory from "./career/Directory";
 import HeroSection from "@/components/home/HeroSection";
 import FeatureCard from "@/components/home/FeatureCard";
@@ -49,9 +51,13 @@ export default function Home() {
           ))}
         </div>
         <Directory />
+        <Link href="/play" className="mt-5 flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#e6e2ff] px-6 py-3 text-[#302957] hover:bg-[#ddd7ff]">
+          <div><span className="text-xs font-bold">직장인 놀이터</span><h2 className="my-1 text-xl">회사에서 나는 어떤 동물일까?</h2><span className="text-sm">1분 유형 테스트 시작하기 →</span></div>
+          <Image src="/play/panda.webp" unoptimized width={106} height={106} className="w-20 sm:w-28" alt=""/>
+        </Link>
         <a href="/stats" className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5 shadow-sm hover:border-primary">
-          <span><strong className="text-primary">익명 퇴사 통계</strong>
-            <span className="mt-1 block text-sm text-text">퇴사 후 생활비와 재취업 기간, 다른 사람들은 어땠을까요?</span>
+          <span><strong className="text-primary">익명 퇴사 설문·통계</strong>
+            <span className="mt-1 block text-sm text-text">퇴사 후 생활비와 재취업 경험을 5문항으로 나눠주세요. 설문에 참여하지 않아도 공개된 결과를 볼 수 있어요.</span>
           </span><span aria-hidden="true" className="text-primary">→</span>
         </a>
       </section>

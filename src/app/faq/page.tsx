@@ -10,6 +10,10 @@ export const metadata: Metadata = {
 };
 
 const FAQ_ITEMS: { question: string; answer: string }[] = [
+  {
+    question: "익명 설문이나 투표에 참여해야 계산기를 쓸 수 있나요?",
+    answer: "참여는 선택이에요. 계산기 입력과 연결하지 않아요. 제출하면 선택지와 중복 방지용 무작위 번호가 전송되고, 서버에는 선택지별 합계와 번호가 별도로 저장돼요. 퇴사 설문은 10건 단위로 공개하고, 주간 투표는 참여 후 결과를 보여줘요.",
+  },
   ...policyFaq.map(({q,a}) => ({question:q,answer:a})),
   {
     question: "회원가입을 해야 이용할 수 있나요?",

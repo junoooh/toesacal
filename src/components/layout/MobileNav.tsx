@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "/holiday-pay", label: "주휴수당 계산기" },
   { href: "/summary", label: "통합 결과" },
   { href: "/#career", label: "퇴사·이직 도구" },
+  { href: "/play", label: "직장인 놀이터" },
   { href: "/articles", label: "정보글" },
   { href: "/about", label: "소개" },
   { href: "/contact", label: "문의" },
@@ -19,7 +20,7 @@ export default function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
