@@ -1,3 +1,4 @@
+import StudyCard from "@/components/content/StudyCard";
 import Simulation from "@/components/content/Simulation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -158,6 +159,8 @@ export default async function ArticleDetailPage({
         <Link className="underline" href="/about#editorial">작성·검증 원칙</Link>
         <Link className="underline" href="/contact">오류 제보</Link>
       </div>
+
+      {article.study && <StudyCard study={article.study} />}
 
       {humanize?.empathy && (
         <p className="mt-5 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-sub">
