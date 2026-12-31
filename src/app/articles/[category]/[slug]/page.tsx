@@ -1,3 +1,4 @@
+import Simulation from "@/components/content/Simulation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -147,13 +148,15 @@ export default async function ArticleDetailPage({
           <p key={i}>{paragraph}</p>
         ))}
 
-        <AdSlot />
+        {article.study && <Simulation study={article.study} />}
+        {!article.study && <AdSlot />}
 
         {body.slice(midpoint).map((paragraph, i) => (
           <p key={midpoint + i}>{paragraph}</p>
         ))}
       </div>
 
+      {article.study && <AdSlot className="mt-8" />}
       {humanize?.scenario && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface">
           <div className="border-b border-border bg-bg px-5 py-3">
@@ -253,7 +256,7 @@ export default async function ArticleDetailPage({
               {categoryInfo.label} 관련 글 더 보기
             </h2>
             <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-              {relatedArticles.map((related) => (
+              {(article.study ? relatedArticles.filter(item => item.study?.link === article.study?.link) : relatedArticles).map((related) => (
                 <Button
                   key={related.slug}
                   href={`/articles/${category}/${related.slug}`}

@@ -1,3 +1,4 @@
+import { studies, type Study } from "./simulations";
 import { current, previous, separate } from "@/lib/calculations/benefitPolicy.mjs";
 export type Category = {
   slug: string;
@@ -10,9 +11,11 @@ export type Article = {
   title: string;
   excerpt: string;
   body: string[];
+  study?: Study;
 };
 
 export const CATEGORIES: Category[] = [
+  { slug: "simulation", label: "계산기로 비교한 10가지 사례" },
   { slug: "retirement", label: "퇴직금" },
   { slug: "unemployment", label: "실업급여" },
   { slug: "holiday-pay", label: "주휴수당" },
@@ -23,6 +26,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const ARTICLES: Article[] = [
+  ...studies.map(study => ({ ...study, category: "simulation", study })),
   // 퇴직금
   {
     slug: "when-can-i-receive-it",
