@@ -27,7 +27,7 @@ export default function ArticlesPage() {
         {CATEGORIES.map((category, index) => {
           const articles = getArticlesByCategory(category.slug);
           return (
-            <div key={category.slug}>
+            <div key={category.slug} id={category.slug} className="scroll-mt-20">
               <h2 className="text-lg text-text">{category.label}</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {articles.map((article) => (

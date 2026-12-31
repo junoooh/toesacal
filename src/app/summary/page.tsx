@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import AdSlot from "@/components/ui/AdSlot";
 import SummaryDashboard from "@/components/summary/SummaryDashboard";
 
 export const metadata: Metadata = {
@@ -28,11 +27,6 @@ export default function SummaryPage() {
       <div className="mt-8">
         <SummaryDashboard />
       </div>
-
-      <aside aria-label="광고" className="mt-12 border-t border-border pt-8">
-        <p className="mb-3 text-center text-xs text-sub">광고</p>
-        <AdSlot className="-mx-5 min-h-[250px] sm:mx-0" />
-      </aside>
     </div>
   );
 }

@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import SidebarAdSlot from "@/components/ui/SidebarAdSlot";
-import { ADFIT_ENABLED } from "@/lib/ads";
+import PageAds from "@/components/ui/PageAds";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-
-const ADSENSE_CLIENT_ID = "ca-pub-7027560098948866";
 
 const TITLE = `${SITE_NAME} · 퇴직금·실업급여·주휴수당 계산기`;
 const DESCRIPTION = SITE_DESCRIPTION;
@@ -57,20 +54,8 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-          crossOrigin="anonymous"
-        />
-        {/* 카카오 애드핏: 광고 단위가 설정된 경우에만 로드합니다. */}
-        {ADFIT_ENABLED && (
-          // eslint-disable-next-line @next/next/no-sync-scripts
-          <script async src="https://t1.kakaocdn.net/kas/static/ba.min.js" />
-        )}
         <Header />
-        <SidebarAdSlot side="left" />
-        <SidebarAdSlot side="right" />
+        <PageAds />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
